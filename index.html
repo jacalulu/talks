@@ -1,132 +1,1502 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Talks &middot; Jaclyn Konzelmann</title>
-<meta name="description" content="Talks by Jaclyn Konzelmann, Director of Product Management at Google Labs. Decks and notes on AI products and agents.">
-<link rel="canonical" href="https://talks.jaclynkonzelmann.com/">
-<meta property="og:title" content="Talks &middot; Jaclyn Konzelmann">
-<meta property="og:description" content="Talks by Jaclyn Konzelmann, Director of Product Management at Google Labs. Decks and notes on AI products and agents.">
-<meta property="og:url" content="https://talks.jaclynkonzelmann.com/">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23FF4D6D'/></svg>">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
-:root{
-  --cream:#F6F2EC; --ink:#1F2A44; --ink-soft:#6B6560;
-  --pink:#FF4D6D; --coral:#FF7235;
-  --grad:linear-gradient(90deg,#FF7235 0%,#FF5E7E 48%,#FF4D6D 100%);
-  --face:"Google Sans Medium","Google Sans Text","Google Sans",Figtree,
-         -apple-system,"Helvetica Neue",Arial,sans-serif;
-  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --e-dec:cubic-bezier(.2,0,0,1);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--cream);color:var(--ink);font-family:var(--face);
-  font-weight:500;-webkit-font-smoothing:antialiased;line-height:1.5;
-}
-/* one gutter rule for the whole page, so nothing can touch the edge on a phone */
-.wrap{max-width:52rem;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
-/* the gradient hairline is the only brand flourish up top - the deck opens the
-   same way, and it costs nothing to load */
-.rule{height:3px;background:var(--grad)}
-header{padding-block:clamp(3rem,9vw,6rem) clamp(2rem,6vw,3.5rem)}
-.kick{
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--pink);margin:0 0 1.1rem;
-}
-h1{
-  font-size:clamp(2.4rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.02em;
-  margin:0 0 1rem;font-weight:500;
-}
-.lede{font-size:clamp(1.05rem,2.4vw,1.2rem);color:var(--ink-soft);margin:0;max-width:34em}
-ul{list-style:none;margin:0;padding:0 0 clamp(3rem,8vw,5rem)}
-.t{border-top:1px solid rgba(31,42,68,.14);padding-block:clamp(2rem,5vw,2.8rem)}
-.t-d{
-  display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--ink-soft);margin-bottom:.85rem;
-}
-.t-h{font-size:clamp(1.6rem,4.4vw,2.15rem);line-height:1.14;letter-spacing:-.015em;
-      margin:0 0 .4rem;font-weight:500}
-.t-h a{color:inherit;text-decoration:none;background-image:var(--grad);
-        background-size:0% 2px;background-repeat:no-repeat;background-position:0 100%;
-        transition:background-size .4s var(--e-dec)}
-.t-h a:hover,.t-h a:focus-visible{background-size:100% 2px}
-.t-v{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;
-      color:var(--ink-soft);margin:0 0 .9rem}
-.t-b{margin:0 0 1.3rem;color:var(--ink-soft);max-width:40em}
-.t-go{
-  display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
-  font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--ink);
-  border:1px solid rgba(31,42,68,.22);border-radius:100px;padding:.62rem 1.15rem;
-  transition:border-color .3s var(--e-dec),color .3s var(--e-dec);
-}
-.t-go span{transition:translate .3s var(--e-dec)}
-.t-go:hover,.t-go:focus-visible{border-color:var(--pink);color:var(--pink)}
-.t-go:hover span{translate:3px 0}
-.t-soon{font-family:var(--mono);font-size:.76rem;letter-spacing:.16em;
-         text-transform:uppercase;color:var(--ink-soft)}
-footer{
-  border-top:1px solid rgba(31,42,68,.14);padding-block:2rem 3.5rem;
-  font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;
-  color:var(--ink-soft);display:flex;gap:1.4rem;flex-wrap:wrap;
-}
-footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;
-         transition:color .3s var(--e-dec),border-color .3s var(--e-dec)}
-footer a:hover{color:var(--pink);border-bottom-color:var(--pink)}
-.top{display:flex;justify-content:space-between;gap:.6rem 1.4rem;flex-wrap:wrap;
-     padding-block:1.4rem 0;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
-.top a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;
-       transition:color .3s var(--e-dec),border-color .3s var(--e-dec)}
-.top a:hover,.top a:focus-visible{color:var(--pink);border-bottom-color:var(--pink)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Talks &amp; Decks &middot; Jaclyn Konzelmann</title>
+  <meta name="description" content="Interactive slide decks and keynote recordings by Jaclyn Konzelmann, Director of Product Management at Google Labs." />
+  <meta name="author" content="Jaclyn Konzelmann" />
+  <meta name="theme-color" content="#E9F7F3" />
+  <link rel="canonical" href="https://talks.jaclynkonzelmann.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jaclyn Konzelmann" />
+  <meta property="og:title" content="Talks &amp; Decks &middot; Jaclyn Konzelmann" />
+  <meta property="og:description" content="Interactive slide decks and stage notes on building AI products, agents, and teams from Google Labs." />
+  <meta property="og:url" content="https://talks.jaclynkonzelmann.com/" />
+  <meta property="og:image" content="https://talks.jaclynkonzelmann.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@jacalulu" />
+  <meta name="twitter:creator" content="@jacalulu" />
+  <meta name="twitter:title" content="Talks &amp; Decks &middot; Jaclyn Konzelmann" />
+  <meta name="twitter:description" content="Interactive slide decks and stage notes on building AI products, agents, and teams from Google Labs." />
+  <meta name="twitter:image" content="https://talks.jaclynkonzelmann.com/og-image.jpg" />
+
+  <!-- Unified v3.3 Framed Reticle JK Favicons -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,600..900;1,9..144,100,1,600..900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --coral: #FF7235;
+      --blush: #FF5E7E;
+      --pink: #FF4D6D;
+      --chalk: #FCFBF8;
+      --cream: #FAF7F2;
+      --blush-tint: #FFF3F6;
+      --surface: #EDE9E3;
+      --well: #F4E7DE;
+      --mint: #E9F7F3;
+      --hairline: #E9E3DB;
+      --line: #D9D3CA;
+      --stone: #B0A99F;
+      --gray: #6B6560;
+      --ink: #141210;
+      --teal: #26C3A6;
+      --deep-teal: #0E5A68;
+      --rose: #F4A0AA;
+      --citrine: #F2C14E;
+      --grad: linear-gradient(90deg, #FF7235 0%, #FF5E7E 50%, #FF4D6D 100%);
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--chalk);
+      color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      background-color: var(--mint);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: #FFF3F6;
+      color: #FF4D6D;
+    }
+
+    :where(a:any-link, button, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 120;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--chalk);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--pink);
+      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.14);
+      text-decoration: none;
+    }
+
+    .molten-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-molten {
+      background: var(--grad);
+      color: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(255, 77, 109, 0.28);
+      transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.1, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-molten:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(255, 77, 109, 0.36);
+    }
+
+    .container {
+      max-inline-size: 80rem;
+      margin-inline: auto;
+      padding-inline: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    /* ---------- Reading Progress + Single-Tree Responsive Floating Header ---------- */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .site-header.is-measuring * {
+      transition: none !important;
+    }
+
+    .progress-track {
+      block-size: 2.5px;
+      inline-size: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      block-size: 100%;
+      inline-size: 0%;
+      background: linear-gradient(90deg, #FF7235 0%, #FF4D6D 60%, #26C3A6 100%);
+    }
+
+    .header-inner {
+      max-inline-size: 80rem;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 3.5vw, 2.5rem);
+      padding-block-start: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .brand-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-block-size: 44px;
+      padding-inline: 1.25rem;
+      border-radius: 999px;
+      background: rgba(252, 251, 248, 0.95);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.08);
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-decoration: none;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .brand-pill:hover {
+      border-color: var(--rose);
+      box-shadow: 0 12px 30px rgba(20, 18, 16, 0.11);
+    }
+
+    .brand-dot {
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: 999px;
+      background: var(--pink);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      anchor-name: --menu-button;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-block-size: 44px;
+      min-inline-size: 44px;
+      padding-inline: 0.95rem;
+      border-radius: 999px;
+      background: rgba(252, 251, 248, 0.95);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.08);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .site-menu {
+      list-style: none;
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.5rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1.25rem;
+      inline-size: min(84dvw, 22rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin-block-start: 0.5rem;
+      padding: 1.25rem 1.35rem;
+      border-radius: 22px;
+      background: rgba(252, 251, 248, 0.96);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(20, 18, 16, 0.14);
+      overflow: auto;
+    }
+
+    .site-menu:is(:popover-open, .\:popover-open) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .site-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 0.7rem;
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      border-block-end: 1px solid var(--hairline);
+      transition: color 0.2s ease;
+    }
+
+    .site-menu a:hover {
+      color: var(--pink);
+    }
+
+    .site-menu a[aria-current="page"] {
+      color: var(--pink);
+    }
+
+    .site-menu a[aria-current="page"]::after {
+      content: "Current";
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--deep-teal);
+    }
+
+    .site-menu .nav-cta-item {
+      padding-block-start: 0.9rem;
+    }
+
+    .site-menu .nav-cta {
+      justify-content: center;
+      border-block-end: 0;
+      border-radius: 999px;
+      min-block-size: 46px;
+      padding-inline: 1.25rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Wide Inline Pill State */
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-nav {
+      padding: 0.35rem 0.38rem 0.35rem 1.25rem;
+      border-radius: 999px;
+      background: rgba(252, 251, 248, 0.95);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.08);
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.35rem;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu a {
+      padding-block: 0.45rem;
+      border-block-end: 2px solid transparent;
+      font-family: var(--sans);
+      font-size: 0.845rem;
+      font-weight: 500;
+      color: rgba(20, 18, 16, 0.8);
+    }
+
+    .site-header.is-wide .site-menu a:hover {
+      color: var(--pink);
+    }
+
+    .site-header.is-wide .site-menu a[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 700;
+      border-block-end-color: var(--pink);
+    }
+
+    .site-header.is-wide .site-menu a[aria-current="page"]::after {
+      content: none;
+    }
+
+    .site-header.is-wide .site-menu .nav-cta-item {
+      padding-block-start: 0;
+      margin-inline-start: 0.25rem;
+    }
+
+    .site-header.is-wide .site-menu .nav-cta {
+      min-block-size: 38px;
+      padding-block: 0;
+      padding-inline: 1rem;
+      border: 0;
+      color: #FFFFFF;
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    /* ---------- Selection Box Corner Grammar ---------- */
+    .selection-box {
+      position: relative;
+      border: 1.5px solid var(--rose);
+      background: var(--chalk);
+      padding: 0.65rem;
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(14, 90, 104, 0.09);
+    }
+
+    .selection-box::before,
+    .selection-box::after,
+    .selection-box-corners::before,
+    .selection-box-corners::after {
+      content: "";
+      position: absolute;
+      inline-size: 15px;
+      block-size: 15px;
+      border-color: var(--pink);
+      border-style: solid;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+    }
+
+    .selection-box::before { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+    .selection-box::after { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+    .selection-box-corners::before { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+    .selection-box-corners::after { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+    .talk-card:hover .selection-box::before,
+    .selection-box:hover::before { transform: translate(-3px, -3px); }
+    .talk-card:hover .selection-box::after,
+    .selection-box:hover::after { transform: translate(3px, -3px); }
+    .talk-card:hover .selection-box-corners::before,
+    .selection-box:hover .selection-box-corners::before { transform: translate(-3px, 3px); }
+    .talk-card:hover .selection-box-corners::after,
+    .selection-box:hover .selection-box-corners::after { transform: translate(3px, 3px); }
+
+    .selection-tag {
+      position: absolute;
+      inset-block-start: -11px;
+      inset-inline-start: 14px;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.16rem 0.6rem;
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    /* ---------- Living Wave Dividers ---------- */
+    .living-wave {
+      display: block;
+      inline-size: 100%;
+      block-size: 54px;
+      pointer-events: none;
+      position: relative;
+      z-index: 15;
+      margin-block-start: -53px;
+    }
+
+    @media (min-width: 640px) {
+      .living-wave {
+        block-size: 72px;
+        margin-block-start: -71px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .living-wave {
+        block-size: 92px;
+        margin-block-start: -91px;
+      }
+    }
+
+    .living-wave.top-cutout {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      margin-block-start: 0;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Compact Hero Band (California Coast Mint-Teal #E9F7F3) ---------- */
+    .hero-band {
+      background: var(--mint);
+      padding-block: clamp(5.75rem, 8.5vw, 7rem) clamp(4.25rem, 6vw, 5.5rem);
+    }
+
+    .hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem 3rem;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--deep-teal);
+      margin-block-end: 0.75rem;
+    }
+
+    .eyebrow-pink { color: var(--pink); }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-size: clamp(2.75rem, 5.5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-lede {
+      font-size: clamp(1rem, 1.5vw, 1.12rem);
+      line-height: 1.58;
+      color: rgba(20, 18, 16, 0.75);
+      max-inline-size: 31rem;
+      padding-block-end: 0.25rem;
+    }
+
+    /* ---------- Band 1: Interactive Slide Decks Archive (Sunlit Chalk + Blueprint Grid) ---------- */
+    .decks-band {
+      background-color: var(--chalk);
+      background-image:
+        linear-gradient(to right, rgba(20, 18, 16, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 18, 16, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+      padding-block: clamp(2.5rem, 4.2vw, 3.5rem) clamp(5.5rem, 8vw, 7.5rem);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem 2.5rem;
+      margin-block-end: clamp(2.5rem, 4.5vw, 3.5rem);
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      line-height: 1.58;
+      color: var(--gray);
+      max-inline-size: 26rem;
+    }
+
+    .talk-list {
+      list-style: none;
+      display: grid;
+      gap: clamp(3rem, 5.5vw, 4.25rem);
+    }
+
+    .talk-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: center;
+      padding-block-start: clamp(2.5rem, 4vw, 3.25rem);
+      border-block-start: 1px solid rgba(20, 18, 16, 0.14);
+    }
+
+    .talk-card:first-child {
+      padding-block-start: 0;
+      border-block-start: 0;
+    }
+
+    .deck-preview-link {
+      display: block;
+      text-decoration: none;
+    }
+
+    .deck-preview-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface);
+      border-radius: 3px;
+    }
+
+    .deck-preview-frame img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .talk-card:hover .deck-preview-frame img {
+      transform: scale(1.03);
+    }
+
+    .deck-date {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-block-end: 0.55rem;
+    }
+
+    .deck-title {
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-block-end: 0.55rem;
+    }
+
+    .deck-title a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .deck-title a:hover {
+      color: var(--deep-teal);
+    }
+
+    .deck-venue {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--deep-teal);
+      margin-block-end: 1rem;
+    }
+
+    .deck-summary {
+      font-size: 1.01rem;
+      line-height: 1.62;
+      color: rgba(20, 18, 16, 0.78);
+      max-inline-size: 36rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .deck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .btn-open-deck {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 46px;
+      padding-inline: 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-open-deck .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .btn-open-deck:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-watch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-block-size: 46px;
+      padding-inline: 1.25rem;
+      border-radius: 999px;
+      background: var(--chalk);
+      border: 1.5px solid rgba(14, 90, 104, 0.28);
+      color: var(--deep-teal);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-watch:hover {
+      border-color: var(--pink);
+      color: var(--pink);
+      background: var(--blush-tint);
+    }
+
+    /* ---------- Band 2: Selected Podcasts & Earlier Keynotes (Warm Peach Well #F4E7DE) ---------- */
+    .media-band {
+      background: var(--well);
+      padding-block: clamp(3.75rem, 6vw, 5.25rem) clamp(6rem, 9vw, 8.5rem);
+    }
+
+    .media-list {
+      max-inline-size: 64rem;
+      border-block-start: 1px solid rgba(20, 18, 16, 0.14);
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 0.45rem 2rem;
+      align-items: baseline;
+      padding-block: 1.35rem;
+      border-block-end: 1px solid rgba(20, 18, 16, 0.14);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .media-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(14, 90, 104, 0.78);
+    }
+
+    .new-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--pink);
+    }
+
+    .new-dot {
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: 999px;
+      background: var(--pink);
+    }
+
+    .media-title {
+      font-size: clamp(1.12rem, 1.8vw, 1.26rem);
+      font-weight: 500;
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .media-row:hover .media-title {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .media-source {
+      font-size: 0.9rem;
+      color: rgba(20, 18, 16, 0.58);
+      margin-block-start: 0.25rem;
+    }
+
+    .media-cta {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(14, 90, 104, 0.8);
+      white-space: nowrap;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .media-row:hover .media-cta {
+      color: var(--pink);
+      transform: translate(4px, -2px);
+    }
+
+    .stage-gallery-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-block-start: 2rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--deep-teal);
+      text-decoration: none;
+      border-block-end: 2px solid var(--deep-teal);
+      padding-block-end: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stage-gallery-link:hover {
+      color: var(--pink);
+      border-block-end-color: var(--pink);
+    }
+
+    /* ---------- Sunlit Molten Finale Footer ---------- */
+    .footer-molten {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 680px 420px at 88% 12%, rgba(242, 193, 78, 0.48) 0%, rgba(242, 193, 78, 0) 70%),
+        radial-gradient(ellipse 520px 380px at 12% 88%, rgba(38, 195, 166, 0.24) 0%, rgba(38, 195, 166, 0) 68%),
+        linear-gradient(120deg, #FF7235 0%, #FF5E7E 54%, #FF4D6D 100%);
+      padding-block: clamp(7.5rem, 11vw, 10rem) 3rem;
+      color: var(--ink);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding-block-end: 3.25rem;
+      border-block-end: 1px solid rgba(20, 18, 16, 0.2);
+    }
+
+    .mascot-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.45rem 1rem 0.45rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(252, 251, 248, 0.92);
+      box-shadow: 0 8px 22px rgba(20, 18, 16, 0.08);
+      margin-block-end: 1.35rem;
+    }
+
+    .mascot-pill img {
+      inline-size: 30px;
+      block-size: 30px;
+      display: block;
+    }
+
+    .mascot-pill span {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--deep-teal);
+    }
+
+    .footer-heading {
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .footer-blurb {
+      font-size: clamp(1.05rem, 1.8vw, 1.18rem);
+      line-height: 1.55;
+      color: rgba(20, 18, 16, 0.85);
+      max-inline-size: 27rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 1.25rem 2.25rem;
+      padding-block: 2.75rem;
+    }
+
+    .footer-links a {
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      border-block-end: 2px solid rgba(20, 18, 16, 0.4);
+      padding-block-end: 3px;
+      white-space: nowrap;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--chalk);
+      border-block-end-color: var(--chalk);
+    }
+
+    .footer-colophon {
+      padding-block-start: 1.75rem;
+      border-block-start: 1px solid rgba(20, 18, 16, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pixel-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .pixel-btn {
+      position: relative;
+      margin-inline-start: -14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .pixel-swatch {
+      inline-size: 16px;
+      block-size: 16px;
+      border-radius: 3px;
+      background: var(--citrine);
+      border: 1px solid rgba(20, 18, 16, 0.25);
+      box-shadow: 0 2px 6px rgba(20, 18, 16, 0.14);
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .pixel-btn:hover .pixel-swatch {
+      transform: scale(1.25) rotate(12deg);
+    }
+
+    .colophon-note {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: rgba(20, 18, 16, 0.9);
+    }
+
+    .colophon-note.is-easter {
+      font-family: var(--serif);
+      font-variation-settings: 'SOFT' 100, 'WONK' 1;
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .colophon-right {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: rgba(20, 18, 16, 0.9);
+    }
+
+    /* ---------- Responsive Breakpoints ---------- */
+    @media (max-width: 960px) {
+      .talk-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .media-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.4rem;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .site-header.is-wide .site-menu a[aria-current="page"] {
+        border-block-end-color: Highlight;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="rule"></div>
-<div class="wrap">
-  <nav class="top" aria-label="Site">
-    <a href="https://www.jaclynkonzelmann.com/">&larr; jaclynkonzelmann.com</a>
-    <a href="https://blog.jaclynkonzelmann.com">Thursday Thoughts</a>
-  </nav>
-  <header>
-    <p class="kick">Talks</p>
-    <h1>Jaclyn Konzelmann</h1>
-    <p class="lede">Director of Product Management at Google Labs. Decks and notes from talks
-      I&rsquo;ve given - open one and use the arrow keys.</p>
+  <header class="site-header" id="site-header">
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <div class="header-inner" id="header-inner">
+      <a href="https://www.jaclynkonzelmann.com/" class="brand-pill">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Jaclyn Konzelmann</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="https://www.jaclynkonzelmann.com/#work">Work</a></li>
+          <li><a href="https://www.jaclynkonzelmann.com/#speaking">Speaking</a></li>
+          <li><a href="https://www.jaclynkonzelmann.com/side-projects/">Side Projects</a></li>
+          <li><a href="/" aria-current="page">Talks</a></li>
+          <li><a href="https://www.jaclynkonzelmann.com/#bio">About</a></li>
+          <li class="nav-cta-item">
+            <a href="https://blog.jaclynkonzelmann.com/" target="_blank" rel="noopener noreferrer" class="nav-cta btn-molten">
+              Newsletter
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </header>
-  <ul>
-    <!-- Talks go here as plain entries, newest first. -->
-    <li class="t">
-      <time class="t-d" datetime="2026-10">October 2026</time>
-      <h2 class="t-h"><a href='sf-tech-week-2026/'>Lessons from Launching</a></h2>
-      <p class="t-v">SF Tech Week &middot; Google for Startups &middot; San Francisco</p>
-      <p class="t-b">Deploying agentic workflows at scale. Real-world lessons from launching Pomelli - why agents break in production, how to build the guardrails, and how to know when the model has earned their removal.</p>
-      <a class='t-go' href='sf-tech-week-2026/'>Open the deck <span>&#8594;</span></a>
-    </li>
-    <li class="t">
-      <time class="t-d" datetime="2026-09-30">September 2026</time>
-      <h2 class="t-h"><a href='ai-conference-2026/'>The Agentic Shift</a></h2>
-      <p class="t-v">The AI Conference &middot; San Francisco</p>
-      <p class="t-b">How to build products when AI can actually do things. Anything can be built now, so the question moved from can you build it to should you build it. Then build it for two users, and for agents you&rsquo;ll never meet.</p>
-      <a class='t-go' href='ai-conference-2026/'>Open the deck <span>&#8594;</span></a>
-    </li>
-    <li class="t">
-      <time class="t-d" datetime="2026-09">September 2026</time>
-      <h2 class="t-h"><a href='youtube-pm-summit-2026/'>What AI Didn&rsquo;t Make Cheap</a></h2>
-      <p class="t-v">YouTube Ads PM Summit</p>
-      <p class="t-b">Generative AI made writing cheap. It made prototyping cheap. It made code cheap. What it didn&rsquo;t make cheap is good judgment. How the PM job is changing, and how that changes what we build.</p>
-      <a class='t-go' href='youtube-pm-summit-2026/'>Open the deck <span>&#8594;</span></a>
-    </li>
-  </ul>
-  <footer>
-    <a href="https://www.jaclynkonzelmann.com/">jaclynkonzelmann.com</a>
-    <a href="https://blog.jaclynkonzelmann.com">Thursday Thoughts on AI</a>
-    <a href="https://x.com/jacalulu">@jacalulu</a>
+
+  <main>
+    <!-- COMPACT HERO BAND: California Coast Mint-Teal (#E9F7F3) -->
+    <section class="hero-band">
+      <div class="container hero-row">
+        <div>
+          <p class="eyebrow">Keynotes &middot; Interactive Slide Decks</p>
+          <h1 id="main-content" tabindex="-1" class="hero-title">
+            Talks &amp; <span class="molten-text" style="font-style: italic; font-weight: 900;">Decks</span>.
+          </h1>
+        </div>
+        <p class="hero-lede">
+          Director of Product Management at Google Labs. Interactive decks and speaker notes from
+          recent talks on building AI products, agents, and teams - open any deck and step through
+          with your arrow keys.
+        </p>
+      </div>
+    </section>
+
+    <!-- BAND 1: Interactive Decks Archive (Sunlit Chalk + Blueprint Grid) -->
+    <svg class="living-wave" data-wave-seed="1" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#FCFBF8" d="M0,120 L0,60 Q360,36 720,62 T1440,56 L1440,120 Z"></path>
+    </svg>
+
+    <section id="decks" class="decks-band" aria-labelledby="decks-heading">
+      <div class="container">
+        <div class="section-head" style="margin-block-end: clamp(1.75rem, 3vw, 2.5rem);">
+          <div>
+            <p class="eyebrow eyebrow-pink">01 &middot; 2026 Archive</p>
+            <h2 id="decks-heading" class="section-heading">Interactive Decks</h2>
+          </div>
+          <p class="section-sub">
+            Live HTML decks with embedded demos and speaker notes. Newest talks first.
+          </p>
+        </div>
+
+        <ul class="talk-list">
+          <!-- Talks go here as plain entries, newest first. -->
+          <li class="talk-card">
+            <a href="sf-tech-week-2026/" class="deck-preview-link" aria-label="Open Lessons from Launching slide deck">
+              <div class="selection-box">
+                <span class="selection-box-corners" aria-hidden="true"></span>
+                <span class="selection-tag">Oct 2026</span>
+                <div class="deck-preview-frame">
+                  <img
+                    src="sf-tech-week-2026/og-image.jpg"
+                    alt="Slide deck preview for Lessons from Launching: Deploying Agentic Workflows at Scale"
+                    width="1200"
+                    height="630"
+                    fetchpriority="high"
+                  />
+                </div>
+              </div>
+            </a>
+
+            <div>
+              <time class="deck-date" datetime="2026-10">October 2026</time>
+              <h3 class="deck-title">
+                <a href="sf-tech-week-2026/">Lessons from Launching</a>
+              </h3>
+              <p class="deck-venue">SF Tech Week &middot; Google for Startups &middot; San Francisco</p>
+              <p class="deck-summary">
+                Deploying agentic workflows at scale. Real-world lessons from launching Pomelli - why
+                agents break in production, how to build the guardrails, and how to know when the model
+                has earned their removal.
+              </p>
+              <div class="deck-actions">
+                <a class="btn-open-deck btn-molten" href="sf-tech-week-2026/">
+                  <span>Open the deck</span>
+                  <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="talk-card">
+            <a href="ai-conference-2026/" class="deck-preview-link" aria-label="Open The Agentic Shift slide deck">
+              <div class="selection-box">
+                <span class="selection-box-corners" aria-hidden="true"></span>
+                <span class="selection-tag">Sep 2026</span>
+                <div class="deck-preview-frame">
+                  <img
+                    src="ai-conference-2026/og-image.jpg"
+                    alt="Slide deck preview for The Agentic Shift at The AI Conference"
+                    width="1200"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </a>
+
+            <div>
+              <time class="deck-date" datetime="2026-09-30">September 2026</time>
+              <h3 class="deck-title">
+                <a href="ai-conference-2026/">The Agentic Shift</a>
+              </h3>
+              <p class="deck-venue">The AI Conference &middot; San Francisco</p>
+              <p class="deck-summary">
+                How to build products when AI can actually do things. Anything can be built now, so
+                the question moved from can you build it to should you build it. Then build it for two
+                users, and for agents you&apos;ll never meet.
+              </p>
+              <div class="deck-actions">
+                <a class="btn-open-deck btn-molten" href="ai-conference-2026/">
+                  <span>Open the deck</span>
+                  <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <a
+                  class="btn-watch"
+                  href="https://www.youtube.com/watch?v=55t1mzwrTU4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Watch keynote</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="talk-card">
+            <a href="youtube-pm-summit-2026/" class="deck-preview-link" aria-label="Open What AI Didn't Make Cheap slide deck">
+              <div class="selection-box">
+                <span class="selection-box-corners" aria-hidden="true"></span>
+                <span class="selection-tag">Sep 2026</span>
+                <div class="deck-preview-frame">
+                  <img
+                    src="youtube-pm-summit-2026/og-image.jpg"
+                    alt="Slide deck preview for What AI Didn't Make Cheap at YouTube Ads PM Summit"
+                    width="1200"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </a>
+
+            <div>
+              <time class="deck-date" datetime="2026-09">September 2026</time>
+              <h3 class="deck-title">
+                <a href="youtube-pm-summit-2026/">What AI Didn&apos;t Make Cheap</a>
+              </h3>
+              <p class="deck-venue">YouTube Ads PM Summit</p>
+              <p class="deck-summary">
+                Generative AI made writing cheap. It made prototyping cheap. It made code cheap. What
+                it didn&apos;t make cheap is good judgment. How the PM job is changing, and how that
+                changes what we build.
+              </p>
+              <div class="deck-actions">
+                <a class="btn-open-deck btn-molten" href="youtube-pm-summit-2026/">
+                  <span>Open the deck</span>
+                  <span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BAND 2: Podcasts & Earlier Keynotes (Warm Peach Well #F4E7DE) -->
+    <svg class="living-wave" data-wave-seed="2" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#F4E7DE" d="M0,120 L0,58 Q360,82 720,56 T1440,62 L1440,120 Z"></path>
+    </svg>
+
+    <section id="appearances" class="media-band" aria-labelledby="appearances-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 &middot; Recordings &amp; Podcasts</p>
+            <h2 id="appearances-heading" class="section-heading">Podcasts &amp; Earlier Keynotes</h2>
+          </div>
+          <p class="section-sub">
+            Recorded conversations on AI product craft, Google Labs launches, and building with frontier models.
+          </p>
+        </div>
+
+        <div class="media-list">
+          <a
+            href="https://www.youtube.com/watch?v=eJ2XC9-9-rU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="media-row"
+          >
+            <span class="media-type">
+              <span>Podcast</span>
+              <span class="new-flag"><span class="new-dot" aria-hidden="true"></span><span>New</span></span>
+            </span>
+            <div>
+              <h3 class="media-title">Gemini 4 Changed How Google Builds Products</h3>
+              <p class="media-source">Behind the Craft with Peter Yang</p>
+            </div>
+            <span class="media-cta">Watch &nearr;</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/watch?v=rcz39Y0qFxw"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="media-row"
+          >
+            <span class="media-type">Podcast</span>
+            <div>
+              <h3 class="media-title">AI &amp; The Future of Product Management</h3>
+              <p class="media-source">Growth Podcast</p>
+            </div>
+            <span class="media-cta">Watch &nearr;</span>
+          </a>
+
+          <a
+            href="https://www.youtube.com/live/ddcZnW1HKUY?si=qk1wk2DCIPTJbGN2&t=280"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="media-row"
+          >
+            <span class="media-type">Keynote</span>
+            <div>
+              <h3 class="media-title">Keynote: Launching Google AI Studio</h3>
+              <p class="media-source">Google I/O</p>
+            </div>
+            <span class="media-cta">Watch &nearr;</span>
+          </a>
+
+          <a
+            href="https://sequoiacap.com/podcast/training-data-google-labs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="media-row"
+          >
+            <span class="media-type">Podcast</span>
+            <div>
+              <h3 class="media-title">Google I/O Afterparty: The Future of Human-AI Collaboration, From Veo to Mariner</h3>
+              <p class="media-source">Sequoia Capital</p>
+            </div>
+            <span class="media-cta">Listen &nearr;</span>
+          </a>
+        </div>
+
+        <a href="https://www.jaclynkonzelmann.com/#speaking" class="stage-gallery-link">
+          <span>See full stage photo gallery on jaclynkonzelmann.com</span>
+          <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUNLIT MOLTEN FINALE FOOTER -->
+  <footer class="footer-molten">
+    <svg class="living-wave top-cutout" data-wave-seed="6" data-wave-cutout="true" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#F4E7DE" d="M0,0 L0,60 Q360,84 720,56 T1440,64 L1440,0 Z"></path>
+    </svg>
+
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="mascot-pill">
+            <img src="/assets/mascot-hummingbird.svg" alt="The Pixel-Wing Hummingbird mascot" width="30" height="30" loading="lazy" />
+            <span>Writing out loud every Thursday</span>
+          </div>
+          <h2 class="footer-heading">Let&apos;s connect.</h2>
+        </div>
+
+        <p class="footer-blurb">
+          Subscribe to <strong>Thursday Thoughts on AI</strong> for weekly notes on building AI
+          products, teams, and craft, or say hello across the internet.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.jaclynkonzelmann.com/">Home &nearr;</a>
+        <a href="https://www.jaclynkonzelmann.com/side-projects/">Side Projects &nearr;</a>
+        <a href="https://blog.jaclynkonzelmann.com/" target="_blank" rel="noopener noreferrer">Thursday Thoughts &nearr;</a>
+        <a href="https://www.linkedin.com/in/jaclynkonzelmann/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+        <a href="https://x.com/jacalulu" target="_blank" rel="noopener noreferrer">X (@jacalulu) &nearr;</a>
+      </div>
+
+      <div class="footer-colophon">
+        <div class="pixel-row">
+          <button
+            type="button"
+            class="pixel-btn"
+            id="last-pixel-btn"
+            aria-label="Reveal hidden pixel note"
+            title="Click the last pixel"
+          >
+            <span class="pixel-swatch" aria-hidden="true"></span>
+          </button>
+          <p id="colophon-note" class="colophon-note" aria-live="polite">
+            Thursday Thoughts on AI &middot; by Jaclyn Konzelmann
+          </p>
+        </div>
+
+        <p class="colophon-right">@jacalulu / talks.jaclynkonzelmann.com &middot; &copy; 2026</p>
+      </div>
+    </div>
   </footer>
-</div>
+
+  <script type="module">
+    // Conditional Popover polyfill only when native support is missing
+    if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+      import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
+    }
+
+    // 1. Single-tree responsive navbar (measures inline width via ResizeObserver)
+    const header = document.getElementById('site-header');
+    const inner = document.getElementById('header-inner');
+    const menu = document.getElementById('site-menu');
+    const progressFill = document.getElementById('progress-fill');
+
+    if (header && inner && menu) {
+      let lastWidth = 0;
+
+      const syncNavLayout = () => {
+        const currentWidth = header.clientWidth;
+        const wasWide = header.classList.contains('is-wide');
+        if (!wasWide && currentWidth <= lastWidth && lastWidth > 0) return;
+        lastWidth = currentWidth;
+
+        const wasOpen = menu.matches(':popover-open');
+        header.classList.add('is-measuring');
+        menu.removeAttribute('popover');
+        header.classList.add('is-wide');
+
+        const fits = inner.scrollWidth <= inner.clientWidth + 1;
+
+        if (!fits) {
+          header.classList.remove('is-wide');
+          menu.setAttribute('popover', 'auto');
+          if (wasOpen && typeof menu.showPopover === 'function') {
+            try { menu.showPopover(); } catch (_) {}
+          }
+        }
+
+        requestAnimationFrame(() => header.classList.remove('is-measuring'));
+      };
+
+      const ro = new ResizeObserver(syncNavLayout);
+      ro.observe(header);
+      ro.observe(menu);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncNavLayout);
+      }
+      syncNavLayout();
+
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (menu.matches(':popover-open') && typeof menu.hidePopover === 'function') {
+            try { menu.hidePopover(); } catch (_) {}
+          }
+        });
+      });
+    }
+
+    // Reading progress bar
+    if (progressFill) {
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        progressFill.style.inlineSize = pct + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    }
+
+    // 2. Gently breathing SVG wave transitions (only when visible and motion permitted)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      const buildWave = (seed, time, topCutout) => {
+        const amp = 14 + (seed * 7) % 12;
+        const f1 = 0.0042 + (seed % 5) * 0.00055;
+        const f2 = 0.0088 - (seed % 4) * 0.0005;
+        const phase = seed * 1.7;
+        const base = 54 + (seed % 2) * 10;
+        const pts = [];
+        for (let x = 0; x <= 1440; x += 60) {
+          const y = base + Math.sin(x * f1 + time * 0.34 + phase) * amp + Math.sin(x * f2 - time * 0.21 + phase * 2) * (amp * 0.42);
+          pts.push([x, y]);
+        }
+        const edgeY = topCutout ? 0 : 120;
+        let d = `M0,${edgeY} L0,${pts[0][1].toFixed(1)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const [x0, y0] = pts[i - 1];
+          const [x1, y1] = pts[i];
+          d += ` Q${x0},${y0.toFixed(1)} ${((x0 + x1) / 2).toFixed(1)},${((y0 + y1) / 2).toFixed(1)}`;
+        }
+        const last = pts[pts.length - 1];
+        return `${d} L1440,${last[1].toFixed(1)} L1440,${edgeY} Z`;
+      };
+
+      document.querySelectorAll('svg.living-wave').forEach((svg) => {
+        const path = svg.querySelector('path');
+        if (!path) return;
+        const seed = Number(svg.getAttribute('data-wave-seed')) || 1;
+        const cutout = svg.getAttribute('data-wave-cutout') === 'true';
+        let visible = false;
+        let rafId = 0;
+        const tick = (now) => {
+          if (visible) {
+            path.setAttribute('d', buildWave(seed, now / 1000, cutout));
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = 0;
+          }
+        };
+        const obs = new IntersectionObserver((entries) => {
+          visible = entries.some((e) => e.isIntersecting);
+          if (visible && !rafId) rafId = requestAnimationFrame(tick);
+        }, { rootMargin: '120px 0px' });
+        obs.observe(svg);
+      });
+    }
+
+    // 3. Interactive Citrine "Last Pixel" Easter Egg
+    const pixelBtn = document.getElementById('last-pixel-btn');
+    const noteEl = document.getElementById('colophon-note');
+    const notes = [
+      'Building at the frontier. Writing out loud about what it teaches me.',
+      'Open any deck and press N to read the speaker notes.',
+      'New Thursday Thoughts essay every Thursday at 6:30am Pacific.',
+      'Made with California sunlight and a few well-supervised agents.'
+    ];
+    let noteIdx = -1;
+    if (pixelBtn && noteEl) {
+      pixelBtn.addEventListener('click', () => {
+        noteIdx = (noteIdx + 1) % notes.length;
+        noteEl.textContent = notes[noteIdx];
+        noteEl.classList.add('is-easter');
+      });
+    }
+  </script>
 </body>
 </html>

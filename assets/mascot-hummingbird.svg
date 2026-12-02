@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="Jaclyn Konzelmann Brand Mascot - The Pixel-Wing Hummingbird">
+  <title>Jaclyn Konzelmann Brand Mascot - The Pixel-Wing Hummingbird</title>
+  <g transform="translate(-2 6.5)">
+    <!-- Shape 1: Tail fan (Deep Pacific Teal) -->
+    <path d="M 46 72 L 19 95 L 40 96 L 54 78 Z" fill="#0E5A68"/>
+    <!-- Shape 2: Back wing sweeping upward-left (Deep Pacific Teal) -->
+    <path d="M 65 49 L 33 27 L 42 57 L 60 61 Z" fill="#0E5A68"/>
+    <!-- Shape 3: Sleek curved torso and breast (Ocean Teal) -->
+    <path d="M 73 34 C 84 35, 86 48, 78 60 C 69 74, 54 81, 41 79 C 47 68, 53 56, 61 45 C 65 39, 68 34, 73 34 Z" fill="#26C3A6"/>
+    <!-- Shape 4: Crisp geometric head crown and beak (Deep Pacific Teal) -->
+    <path d="M 73 32 C 80 32, 85 37, 85 42 L 111 33 L 84 46 C 80 46, 75 43, 73 38 Z" fill="#0E5A68"/>
+    <!-- Shape 5: Coral-Pink gorget throat jewel -->
+    <path d="M 74 42 C 79 42, 82 47, 79 52 C 76 55, 71 53, 70 48 C 70 45, 72 42, 74 42 Z" fill="#FF4D6D"/>
+    <!-- Shape 6: Sunlit Chalk eye highlight -->
+    <circle cx="78.5" cy="38.2" r="2.2" fill="#FCFBF8"/>
+    <!-- 4 Crisp sunlit wing pixels (Coral, Pink, Citrine, Blush) -->
+    <rect x="26" y="19" width="13" height="13" rx="2.5" fill="#FF7235"/>
+    <rect x="13" y="29" width="10.5" height="10.5" rx="2" fill="#FF4D6D"/>
+    <rect x="18" y="11" width="8.5" height="8.5" rx="1.8" fill="#F2C14E"/>
+    <rect x="24" y="38" width="9" height="9" rx="1.8" fill="#FF5E7E"/>
+  </g>
+</svg>
